@@ -1,0 +1,34 @@
+class Solution {
+public:
+    string minWindow(string s, string t) {
+        int n = s.size();
+        int m = t.size();
+        vector<int> freq(256, 0);
+        vector<int> tf(256, 0);
+        for (int i = 0; i < m; i++) {
+            freq[(int)t[i]]++;
+        }
+        int mini = INT_MAX;
+        int r = 0;
+        int l = 0;
+        int strt = 0;
+        int cnt = 0;
+        while (r < n) {
+           
+            if (tf[(int)s[r]] < freq[(int)s[r]]) cnt++; // we increment cnt when we r about to satisfy the required number of char that t has 
+            tf[(int)s[r]]++;
+            while (cnt == m) { // cnt equals m means the required number of all char r present in s
+                if ((r - l + 1) < mini) {
+                    strt = l;
+                    mini = r - l + 1;
+                }
+                tf[(int)s[l]]--;
+                if (tf[(int)s[l]] < freq[(int)s[l]]) cnt--;
+                l++;
+            }
+            r++;
+        }
+        if (mini >= INT_MAX) return "";
+        else return s.substr(strt, mini);
+    }
+};
